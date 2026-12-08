@@ -66,17 +66,14 @@ def test_update_tolerations_only_changes_recognized_daemonset(
     # if any attempt to access the spec is attempted
 
 
-@pytest.mark.parametrize(
-    "name", ["kube-sriov-device-plugin-amd64", "kube-sriov-device-plugin"]
-)
-def test_set_command_line_args(harness, name):
+def test_set_command_line_args(harness):
     patch = SetCommandLineArgs(harness.charm.manifests)
     container = mock.MagicMock()
     container.name = "kube-sriovdp"
     container.args = ["--log-dir=sriovdp", "--log-level=10"]
     obj = mock.MagicMock()
     obj.kind = "DaemonSet"
-    obj.metadata.name = name
+    obj.metadata.name = "kube-sriov-device-plugin-amd64"
     obj.spec.template.spec.containers = [container]
     patch(obj)
     assert container.args == [

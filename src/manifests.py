@@ -52,9 +52,8 @@ class SetCommandLineArgs(Patch):
     """Set sriovdp's command line args"""
 
     def __call__(self, obj):
-        if obj.kind != "DaemonSet" or not (
-            obj.metadata.name == "kube-sriov-device-plugin"
-            or obj.metadata.name.startswith("kube-sriov-device-plugin-")
+        if obj.kind != "DaemonSet" or not obj.metadata.name.startswith(
+            "kube-sriov-device-plugin-"
         ):
             return
         args_to_set = {
