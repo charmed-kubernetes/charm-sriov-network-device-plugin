@@ -1,3 +1,4 @@
+series: jammy
 applications:
   kubernetes-control-plane:
     options:
