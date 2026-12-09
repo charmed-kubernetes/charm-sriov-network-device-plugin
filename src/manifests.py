@@ -34,13 +34,12 @@ class UpdateDaemonSetTolerations(Patch):
         ):
             return
 
-        current_keys = {
-            toleration.key for toleration in obj.spec.template.spec.tolerations
-        }
+        tolerations = obj.spec.template.spec.tolerations or []
+        current_keys = {toleration.key for toleration in tolerations}
         control_plane_key = "node-role.kubernetes.io/control-plane"
         if control_plane_key not in current_keys:
             log.info(f"Adding tolerations to {obj.metadata.name}")
-            obj.spec.template.spec.tolerations += [
+            obj.spec.template.spec.tolerations = tolerations + [
                 Toleration(
                     key=control_plane_key,
                     operator="Exists",

@@ -13,6 +13,23 @@ please visit the [official Charmed Kubernetes docs](https://ubuntu.com/kubernete
 
 [sriov-network-device-plugin]: https://github.com/k8snetworkplumbingwg/sriov-network-device-plugin
 
+## Bundled releases
+
+The charm bundles v3.5.1, v3.6.2, v3.7.0, v3.8.0, v3.9.0, v3.10.0 and v3.11.0
+and deploys the version in `upstream/version` (v3.11.0).
+
+### Updating manifests
+
+To import upstream releases (requires PyYAML):
+
+```sh
+python3 upstream/update.py v3.6.2 v3.7.0 v3.8.0 v3.9.0 v3.10.0 v3.11.0
+```
+
+Since v3.7.0, upstream ships one multi-architecture DaemonSet; the updater
+splits it into the existing amd64, arm64 and ppc64le DaemonSets so an upgrade
+replaces them in place.
+
 ## Development
 
 ### Building
